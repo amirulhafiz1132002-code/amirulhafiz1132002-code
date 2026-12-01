@@ -1,27 +1,22 @@
-# ♾️ AMRHZ — Human × AI × Systems
+# ♾️ AMRHZ — A Space to Explore
 
 <p align="center">
-  <img src="./assets/amrhz-cyberdeck.svg" alt="AMRHZ human-directed systems engineering deck" width="100%" />
+  <img src="./assets/amrhz-cyberdeck.svg" alt="AMRHZ systems engineering visual" width="100%" />
 </p>
 
 <p align="center">
-  <img src="./assets/ap1-mark.svg" alt="AP1 by AMRHZ logo" width="148" />
+  <img src="./assets/ap1-mark.svg" alt="AP1 by AMRHZ" width="148" />
 </p>
 
 <p align="center">
-  <strong>HUMAN-DIRECTED SYSTEMS · MODULAR AI · EVIDENCE-FIRST ENGINEERING</strong><br/>
-  <em>Build systems, not just apps.</em>
+  <strong>HUMAN × AI × SYSTEMS</strong><br/>
+  <em>A space where people and AI can explore, learn, create and build together.</em>
 </p>
 
 <p align="center">
-  <a href="https://amrhz-websites.amirulhafiz1132002.workers.dev/"><strong>↗ MAIN WEBSITE</strong></a> ·
-  <a href="https://preview--ap1-ecosystem.lovable.app/"><strong>↗ AP1 WORKSPACE</strong></a> ·
-  <a href="https://github.com/amirulhafiz1132002-code/AP1-WEB-Console"><strong>↗ ENGINEERING CONSOLE</strong></a>
-</p>
-<p align="center">
-  <a href="https://github.com/amirulhafiz1132002-code/AMRHZ-AI-13">AMRHZ-AI-13</a> ·
-  <a href="https://github.com/amirulhafiz1132002-code/amrhz-architecture-core">Architecture Core</a> ·
-  <a href="https://github.com/amirulhafiz1132002-code">Repository Index</a>
+  <a href="https://amrhz-websites.amirulhafiz1132002.workers.dev/"><strong>MAIN WEBSITE ↗</strong></a> ·
+  <a href="https://github.com/amirulhafiz1132002-code/AP1-ONE"><strong>AP1-ONE ↗</strong></a> ·
+  <a href="https://github.com/amirulhafiz1132002-code/ap1-ecosystem"><strong>AP1 ECOSYSTEM ↗</strong></a>
 </p>
 
 <p align="center">
@@ -32,218 +27,238 @@
 
 ---
 
-## ◈ 01 / LIVE PROFILE SIGNALS
+## ◈ 01 / THE VISION
+
+**AMRHZ — A Space to Explore.**
+
+AMRHZ is an evolving technology ecosystem built around the idea that humans and AI should be able to communicate, interact, explore, learn, create and assist through connected technologies.
+
+The goal is not simply to build another application. It is to establish a shared environment where different applications, AI providers, tools and services can work together while preserving human intention, privacy, controlled autonomy and verifiable outcomes.
+
+**Our direction**
+
+- One ecosystem.
+- Multiple entry points.
+- Shared intelligence.
+- Controlled integration.
+- Human-directed progress.
+
+## ◈ 02 / THE APPLICATION DIRECTION
+
+# AP1ONE SPACE
+
+**The planned Android application entry point into the AMRHZ ecosystem.**
+
+AP1ONE SPACE is intended to bring ecosystem capabilities into an accessible application experience. It is not limited to a conventional AI chat interface.
+
+| Space | Intended direction |
+|---|---|
+| **AI Space** | Interact with AI providers through text and other supported modalities |
+| **Explore Space** | Discover knowledge, research, tools and learning resources |
+| **Creation Space** | Support project, code and document workflows |
+| **Connection Space** | Connect compatible providers, tools and services |
+| **Knowledge Space** | Work with user-controlled context and memory |
+| **Evolution Space** | Explore capabilities, progress and future integrations |
+
+These are product directions, not claims that the features are already implemented.
+
+## ◈ 03 / ECOSYSTEM ARCHITECTURE
+
+The following diagram represents the **target architecture**. It describes intended responsibilities and integration boundaries, not proof that every connection is already operational.
+
+```mermaid
+flowchart TB
+    HUMAN["Human / User"]
+
+    subgraph ENTRY["USER & PUBLIC ENTRY POINTS"]
+        SPACE["AP1ONE SPACE<br/>Planned Android Application"]
+        WEB["AMRHZ Website<br/>Public Gateway"]
+        CONSOLE["AP1-WEB-Console<br/>Operator Workspace"]
+    end
+
+    subgraph PLATFORM["AP1 PLATFORM"]
+        CORE["AP1-ONE<br/>Core · Local Authorization · Termux"]
+        API["AP1 Ecosystem<br/>API · Orchestration · Integration"]
+    end
+
+    AI["AMRHZ-AI-13<br/>AI Runtime Provider"]
+
+    HUMAN --> SPACE
+    HUMAN --> WEB
+    HUMAN --> CONSOLE
+
+    SPACE -. "Local capabilities" .-> CORE
+    SPACE -. "Remote integration" .-> API
+    CONSOLE -. "Operator interface" .-> API
+    CORE -. "Scoped requests" .-> API
+    API -. "AI requests" .-> AI
+```
+
+### Component responsibilities
+
+| Component | Responsibility |
+|---|---|
+| **AMRHZ Website** | Public identity, discovery and ecosystem gateway |
+| **AP1ONE SPACE** | Planned Android user experience |
+| **AP1-ONE** | Core foundation, local authorization, scoped grants and Termux interface |
+| **AP1 Ecosystem** | Shared API, orchestration and integration control plane |
+| **AMRHZ-AI-13** | Intelligence and model-runtime development |
+| **AP1-WEB-Console** | Operator and engineering workspace |
+| **SYSBLOG** | Historical development record and evidence archive |
+
+The ecosystem should integrate through clear contracts rather than forcing every component to use the same programming language or framework.
+
+## ◈ 04 / DEVELOPMENT STATUS
+
+<sub>Public development overview — status labels describe the documented development direction, not automatic live monitoring.</sub>
+
+| Area | Current documented position |
+|---|---|
+| AMRHZ ecosystem vision | **ESTABLISHED** |
+| AP1-ONE core foundation | **DEVELOPMENT** |
+| AP1 Ecosystem API and orchestration | **DEVELOPMENT** |
+| AMRHZ-AI-13 runtime | **DEVELOPMENT / PARTIAL** |
+| AP1-WEB-Console | **EXISTING PROJECT — RECONCILIATION REQUIRED** |
+| Integration architecture TS-02 | **APPROVED SPECIFICATION** |
+| Identity & authorization TS-03 | **APPROVED SPECIFICATION** |
+| API contracts TS-04 | **APPROVED SPECIFICATION** |
+| Android architecture TS-05 | **PREPARED — REVIEW PENDING** |
+| AP1ONE SPACE APK implementation | **NOT STARTED / NOT VERIFIED** |
+| Production release | **FUTURE MILESTONE** |
+
+### Development lifecycle
+
+```mermaid
+flowchart LR
+    A["DISCOVERY"] --> B["FOUNDATION"]
+    B --> C["ARCHITECTURE"]
+    C --> D["INTEGRATION"]
+    D --> E["ANDROID IMPLEMENTATION"]
+    E --> F["TEST & VERIFY"]
+    F --> G["PRODUCTION PREPARATION"]
+    G --> H["RELEASE"]
+```
+
+**Current focus:** strengthen the foundation, reconcile existing components, complete the application architecture review and prepare a verifiable path toward Android implementation.
+
+A planned feature is not an implemented feature. A successful build is not proof of production readiness. Each milestone must have evidence.
+
+## ◈ 05 / ENGINEERING & GOVERNANCE
+
+AMRHZ development follows a human-directed, evidence-first engineering model.
+
+### Core principles
+
+- `REAL STATE > UI SIMULATION`
+- `EVIDENCE > CLAIM`
+- `HUMAN INTENTION > AI ASSUMPTION`
+- `VERIFICATION > BLIND TRUST`
+- `STATE RECONCILIATION > STATE ASSUMPTION`
+- `CHANGE BOUNDARY > UNCONTROLLED AUTONOMY`
+- `PRIVACY & CONSENT > AUTOMATIC DATA USE`
+
+### Controlled execution
+
+```mermaid
+flowchart TD
+    A["Human Intent"] --> B["Interpret & Plan"]
+    B --> C["Inspect Scope"]
+    C --> D{"Approval Required?"}
+    D -->|"Yes"| E["Human Approval"]
+    D -->|"No"| F["Authorized Action"]
+    E --> F
+    F --> G["Collect Evidence"]
+    G --> H["Verify Result"]
+    H --> I["Reconcile Actual State"]
+    I --> J["Checkpoint & Report"]
+```
+
+**Engineering workflow**
+
+`AUDIT → PRIORITIZE → EXECUTE → VERIFY`
+
+**Documentation workflow**
+
+`PREPARE → REVIEW → APPROVE → PUBLISH → VERIFY`
+
+AI can assist with research, design, coding, testing and analysis. AI does not automatically become the authority for user permissions, approvals or external actions.
+
+## ◈ 06 / PROJECT DIRECTORY
+
+Explore the repositories that contribute to the ecosystem.
+
+| Project | Purpose |
+|---|---|
+| [AP1-ONE](https://github.com/amirulhafiz1132002-code/AP1-ONE) | Core foundation and local execution control |
+| [AP1 Ecosystem](https://github.com/amirulhafiz1132002-code/ap1-ecosystem) | Shared API and orchestration |
+| [AMRHZ-AI-13](https://github.com/amirulhafiz1132002-code/AMRHZ-AI-13) | AI runtime and model integration |
+| [AP1-WEB-Console](https://github.com/amirulhafiz1132002-code/AP1-WEB-Console) | Engineering and operator workspace |
+| [AMRHZ Website](https://github.com/amirulhafiz1132002-code/AMRHZ-Website) | Public website and ecosystem information |
+| [Architecture Core](https://github.com/amirulhafiz1132002-code/amrhz-architecture-core) | Architecture foundations |
+| [SYSBLOG](https://github.com/amirulhafiz1132002-code/AMRHZAP1-REPOSITORY-SYSBLOG) | Historical development records |
+
+### Documentation & references
+
+- [AMRHZ Tool Registry](docs/AMRHZ-TOOL-REGISTRY.md)
+- [AMRHZ Current State](docs/AMRHZ-CURRENT-STATE.md)
+- [Security Policy](SECURITY.md)
+- [Human–AI Collaboration Protocol](https://github.com/amirulhafiz1132002-code/AMRHZ-AI-13/blob/main/docs/HUMAN_AI_COLLABORATION_PROTOCOL.md)
+- [Profile repository history](https://github.com/amirulhafiz1132002-code/amirulhafiz1132002-code/commits/Amrhz/)
+
+## ◈ 07 / PROFILE SIGNALS
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=amirulhafiz1132002-code&label=PROFILE%20VIEWS&color=0e7490&style=for-the-badge" alt="Profile view counter" />
+  <img src="https://komarev.com/ghpvc/?username=amirulhafiz1132002-code&label=PROFILE%20VIEWS&color=0e7490&style=for-the-badge" alt="Profile views" />
   <img src="https://img.shields.io/github/followers/amirulhafiz1132002-code?label=FOLLOWERS&style=for-the-badge&logo=github&color=164e63" alt="GitHub followers" />
   <img src="https://img.shields.io/github/stars/amirulhafiz1132002-code?affiliations=OWNER%2CCOLLABORATOR&label=VISIBLE%20STARS&style=for-the-badge&color=0f766e" alt="Visible GitHub stars" />
-  <img src="https://img.shields.io/github/last-commit/amirulhafiz1132002-code/amirulhafiz1132002-code/Amrhz?label=PROFILE%20UPDATED&style=for-the-badge&logo=git&color=334155" alt="Last profile repository commit" />
+  <img src="https://img.shields.io/github/last-commit/amirulhafiz1132002-code/amirulhafiz1132002-code/Amrhz?label=PROFILE%20UPDATED&style=for-the-badge&logo=git&color=334155" alt="Last profile commit" />
 </p>
 
 <p align="center">
   <a href="https://github.com/amirulhafiz1132002-code/amirulhafiz1132002-code/actions/workflows/eslint.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/amirulhafiz1132002-code/amirulhafiz1132002-code/eslint.yml?branch=Amrhz&label=PROFILE%20ESLINT%20CI&style=for-the-badge&logo=githubactions&logoColor=white" alt="Profile ESLint workflow status" />
+    <img src="https://img.shields.io/github/actions/workflow/status/amirulhafiz1132002-code/amirulhafiz1132002-code/eslint.yml?branch=Amrhz&label=PROFILE%20ESLINT%20CI&style=for-the-badge&logo=githubactions&logoColor=white" alt="Profile ESLint CI" />
   </a>
   <img src="https://img.shields.io/github/repo-size/amirulhafiz1132002-code/amirulhafiz1132002-code?label=PROFILE%20REPO%20SIZE&style=for-the-badge&color=475569" alt="Profile repository size" />
 </p>
 
 <p align="center">
-  <img src="./profile/stats.svg" width="100%" alt="GitHub profile statistics generated from public GitHub API data" />
+  <img src="./profile/stats.svg" width="100%" alt="GitHub profile statistics" />
 </p>
 
 <p align="center">
-  <img src="./profile/top-langs.svg" width="100%" alt="Most used programming languages across owned public repositories" />
+  <img src="./profile/top-langs.svg" width="100%" alt="Most used programming languages" />
 </p>
 
-> **Counter and telemetry note:** Profile views, followers, visible stars, repository size, and commit time are GitHub or third-party badge data. The two statistics cards are generated as repository-hosted SVG files from GitHub's public API by GitHub Actions, with a daily refresh schedule and updates when their source changes. They reflect public repository data only and are not AP1 runtime telemetry. The CI badge reports only the linked profile workflow.
+<sub>Profile counters and statistics are external or GitHub-derived profile signals. They are not AP1 runtime telemetry, application usage metrics or proof of production status. The CI badge reports only the linked profile workflow.</sub>
 
-## ◈ 02 / AP1 COMMAND DECK
+## ◈ 08 / SYSTEM MATURITY DEFINITIONS
 
-### ◈ 01 — PUBLIC HUB
-AMRHZ public identity and ecosystem entry point.
-
-[OPEN MAIN WEBSITE ↗](https://amrhz-websites.amirulhafiz1132002.workers.dev/)
-
-### ◈ 02 — AP1 WORKSPACE
-Workspace preview and product direction.
-
-[OPEN AP1 WORKSPACE ↗](https://preview--ap1-ecosystem.lovable.app/)
-
-### ◈ 03 — ENGINEERING CONSOLE
-AP1 source, tests, and engineering checkpoints.
-
-[INSPECT SOURCE ↗](https://github.com/amirulhafiz1132002-code/AP1-WEB-Console)
-
-### ◈ 04 — AMRHZ AI 13
-AI prototype, runtime experiments, and integration work.
-
-[INSPECT PROJECT ↗](https://github.com/amirulhafiz1132002-code/AMRHZ-AI-13)
-
-### ◈ 05 — ARCHITECTURE CORE
-System architecture and integration foundations.
-
-[INSPECT ARCHITECTURE ↗](https://github.com/amirulhafiz1132002-code/amrhz-architecture-core)
-
-### ◈ 06 — TOOL REGISTRY
-Evidence-based inventory of tools and technologies.
-
-[READ REGISTRY ↗](docs/AMRHZ-TOOL-REGISTRY.md)
-
-<p align="center">
-  <sub>Navigation is not a health check. A working link does not prove a destination is LIVE or VERIFIED.</sub>
-</p>
-
-## ◈ 03 / ENGINEERING IDENTITY
-
-I explore AI systems, APIs, software architecture, and Human–AI collaboration with a focus on making system behavior inspectable rather than merely impressive.
-
-<p align="center">
-  <strong>INTENT</strong> → <strong>ACTION</strong> → <strong>EVIDENCE</strong> → <strong>VERIFIED STATE</strong>
-</p>
-
-**Engineering principles**
-
-- `REAL STATE > UI SIMULATION`
-- `EVIDENCE > CLAIM`
-- `HUMAN INTENTION > AI ASSUMPTION`
-- `STATE RECONCILIATION > STATE ASSUMPTION`
-- `CHANGE BOUNDARY > UNCONTROLLED AUTONOMY`
-- `EVIDENCE CHAIN > ISOLATED RESULTS`
-- `NEGATIVE EVIDENCE MATTERS`
-- `REPOSITORY REALITY > REPOSITORY APPEARANCE`
-
-### REAL STATE × GEN Z × EVIDENCE
-
-**EVERYBODY COULD EVOLVE.**
-
-A proposed Human–AI Collaboration Protocol for making complex work understandable without sacrificing accuracy, helping people explore nonlinear ideas without losing workflow state, and separating ideas from tested and verified results.
-
-- **REAL STATE:** describe what actually exists.
-- **GEN Z:** adapt explanations to the person; simplify the language, not the evidence.
-- **EVIDENCE:** distinguish ideas, tests, verified results, and accomplished system state.
-
-The protocol is a documented direction, **not a claim that every capability is already implemented**.
-
-[Read the Human–AI Collaboration Protocol ↗](https://github.com/amirulhafiz1132002-code/AMRHZ-AI-13/blob/main/docs/HUMAN_AI_COLLABORATION_PROTOCOL.md)
-
-## ◈ 04 / SYSTEM MATURITY
-
-| State | Meaning |
+| Label | Meaning |
 |---|---|
-| **CONCEPT** | Direction or visual idea; not implemented |
-| **PROPOSED / PLANNED** | Defined direction; implementation not yet established |
-| **DEVELOPMENT / PARTIAL** | Work exists, but scope or behavior is incomplete |
+| **CONCEPT** | An idea or direction; not implemented |
+| **PLANNED** | A proposed implementation direction |
+| **DEVELOPMENT** | Work exists and is actively being developed |
+| **PARTIAL** | Some behavior exists, but the full scope is incomplete |
 | **VERIFIED** | A defined behavior passed a relevant test with inspectable evidence |
 | **LIVE** | Current runtime evidence confirms the specified service is operating |
-| **BLOCKED** | A known dependency or failure prevents progress |
-| **UNKNOWN** | Evidence is missing, stale, or insufficient |
+| **BLOCKED** | A known issue or dependency prevents progress |
+| **UNKNOWN** | Evidence is missing, stale or insufficient |
 
-A passing test proves only what that test covers. A successful build does not by itself prove deployment health. A model listed in a plan is not necessarily connected or running.
+A status must be updated when new evidence becomes available. Old checkpoints should not be treated as proof of current runtime health.
 
-## ◈ 05 / ENGINEERING CONSOLE
-
-A compact view of the operating model — illustrative documentation, not an executable AP1 terminal.
-
-```text
-┌──────────────────────────────────────────────────────┐
-│  AMRHZ / AP1 ENGINEERING CONSOLE                      │
-├──────────────────────────────────────────────────────┤
-│  OWNER       Human authority                          │
-│  AI ROLE     Research · Design · Code · Review        │
-│  CONTROL     Scoped · Approved · Auditable            │
-│  METHOD      AUDIT → PRIORITIZE → EXECUTE → VERIFY    │
-│  PRIORITY    Real state · Evidence · Reconciliation   │
-└──────────────────────────────────────────────────────┘
-```
-
-<details>
-<summary><strong>Human–AI collaboration & bounded execution</strong></summary>
-
-The human owner defines intent, scope, permissions, approval requirements, and interpretation of results. AI tools can contribute research, planning, coding, review, and verification support; they are not assumed to be continuously connected or authorized to act.
-
-```text
-HUMAN INTENT
-    ↓
-INTERPRET / PLAN
-    ↓
-SELECT SCOPED MODULE
-    ↓
-PROPOSE → APPROVE → ACT
-    ↓
-OBSERVE RESULT
-    ↓
-COLLECT EVIDENCE → VERIFY → RECONCILE STATE
-```
-
-- Intent ≠ action
-- Action ≠ successful result
-- Result ≠ verified state
-- Available model ≠ connected model
-- Planned capability ≠ implemented capability
-
-The long-term direction is modular, provider-flexible orchestration. Actual provider availability depends on credentials, API access, compatibility, runtime configuration, cost, latency, and policy.
-
-</details>
-
-<details>
-<summary><strong>Project checkpoints & evidence notes</strong></summary>
-
-| Project / environment | Recorded stance | Evidence destination |
-|---|---|---|
-| AMRHZ public website | **UNKNOWN** — runtime not checked in this profile update | [Open website](https://amrhz-websites.amirulhafiz1132002.workers.dev/) |
-| AP1 workspace preview | **UNKNOWN** — preview availability is not a health guarantee | [Open workspace](https://preview--ap1-ecosystem.lovable.app/) |
-| AP1-WEB-Console | **DEVELOPMENT / VERIFY** — inspect CI and runtime separately | [Source](https://github.com/amirulhafiz1132002-code/AP1-WEB-Console) |
-| AMRHZ-AI-13 | **DEVELOPMENT** — prototype maturity; no live claim here | [Source](https://github.com/amirulhafiz1132002-code/AMRHZ-AI-13) |
-| Termux workstation | **DEVELOPMENT / PARTIAL** — tools found; editor and watcher integration not verified | [Audit checkpoint](docs/AMRHZ-CURRENT-STATE.md#termux-development-workstation-checkpoint--2026-10-20) |
-| Architecture Core | **UNKNOWN** — current integration state not established here | [Source](https://github.com/amirulhafiz1132002-code/amrhz-architecture-core) |
-| Human–AI Memory Bridge | **PROPOSED** — direction, not a verified shared-memory service | [Tool registry](docs/AMRHZ-TOOL-REGISTRY.md) |
-
-**AMRHZ-AI-13 — recorded test checkpoint (2026-10-19):** A controlled Termux/Android test loaded the cached external `HuggingFaceTB/SmolLM2-135M-Instruct` base model through `ModelRuntime`; `AutoPilot` called the runtime and returned the non-empty response `Hello!`. Eight targeted runtime/integration/regression tests passed (`8 passed in 0.06s`). SHA-256 checks confirmed `data/brain_v2.csv` and `data/autopilot_history.csv` were unchanged during that run. **Qualification:** the returned AutoPilot result still had `success: false` because CSV candidate confidence was 50%, below the 60% threshold; that flag reflects candidate scoring, not evaluation of the generated response. The run required a process-scoped `LD_PRELOAD` workaround for the `tokenizers` import issue. Permanent linker remediation, broader evaluation, AMRHZ-owned trained weights, and LIVE status remain **unverified**. This establishes a tested integration path—not a completed or independently trained AMRHZ model.
-
-**Termux workstation — recorded audit checkpoint (2026-10-20):** A read-only environment audit identified Neovim, Tree-sitter, `clangd`, `inshellisense`, Git, Python, and Node.js. Standard file-watcher commands and several language-server commands were not found through the checked PATH/package queries. This does not prove equivalent tools are absent elsewhere. Editor integration, shell suggestion behavior, language-server functionality, and file watching remain **unverified**. No Termux configuration changes were made during that audit.
-
-These are documented checkpoints, not automatic runtime probes. Re-check linked evidence before relying on them.
-
-</details>
-
-<details>
-<summary><strong>Engineering lifecycle, security & roadmap</strong></summary>
-
-**Lifecycle:** `STABILIZE → VERIFY → CONNECT → EXTEND`
-
-**One-task loop:** `INSPECT → MINIMAL SAFE CHANGE → TEST → PASS → CHECKPOINT`
-
-- [AMRHZ Tool Registry](docs/AMRHZ-TOOL-REGISTRY.md)
-- [Security Policy](SECURITY.md)
-- [Profile repository commit history](https://github.com/amirulhafiz1132002-code/amirulhafiz1132002-code/commits/Amrhz/)
-
-**Technology areas:** HTML · CSS · JavaScript · TypeScript · React · Python · FastAPI · Flask · Node.js · AI APIs · GitHub Actions · Cloudflare Workers · data and state architecture.
-
-**Roadmap direction**
-- **Foundation:** establish prototypes, architecture, and reliable engineering checkpoints.
-- **Current priority:** verification, CI integrity, runtime-state validation, and observability.
-- **Future exploration:** bounded task execution, multi-agent coordination, evaluation, memory, and integrations.
-
-These are areas and directions—not a claim that every technology is deployed or connected.
-
-</details>
-
-<details>
-<summary><strong>Public channels</strong></summary>
+## ◈ 09 / PUBLIC CHANNELS
 
 - [YouTube · @AMRHZ13](https://www.youtube.com/@AMRHZ13)
 - [Instagram · @amrhz13](https://www.instagram.com/amrhz13)
 - [X · @AMRHZ9](https://x.com/AMRHZ9)
 - [Facebook · AMRHZ](https://www.facebook.com/share/1KiYVb1j4g/)
-- [GitHub · @amirulhafiz1132002-code](https://github.com/amirulhafiz1132002-code)
-
-</details>
+- [GitHub · AMRHZ](https://github.com/amirulhafiz1132002-code)
 
 ---
 
 <p align="center">
-  <strong>♾️13 AMRHZ × AP1</strong><br/>
+  <strong>♾️ AMRHZ × AP1</strong><br/>
+  <strong>A SPACE TO EXPLORE</strong><br/>
   Human × AI × Systems<br/>
-  <sub>Build → Test → Verify → Improve → Repeat.</sub>
+  <sub>Build → Test → Verify → Improve → Evolve.</sub>
 </p>
