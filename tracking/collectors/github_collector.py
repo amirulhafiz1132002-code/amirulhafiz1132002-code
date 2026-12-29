@@ -6,11 +6,19 @@ import json
 import os
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tracking.renderers.svg_renderer import main as render_svg  # noqa: E402
+
 API = "https://api.github.com"
-REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "amirulhafiz1132002-code/amirulhafiz1132002-code")
+REPOSITORY = os.environ.get(
+    "GITHUB_REPOSITORY",
+    "amirulhafiz1132002-code/amirulhafiz1132002-code",
+)
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 
@@ -29,7 +37,7 @@ def get_json(path: str):
 
 def main() -> int:
     snapshot = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "tracking_scope": "profile-repository-only",
         "source": "GitHub REST API",
@@ -50,9 +58,18 @@ def main() -> int:
         }
         snapshot["checks"]["repository_metadata"] = "VERIFIED"
 
-        commits = get_json(f"/repos/{REPOSITORY}/commits?per_page=1")
+        commits = get_json(f"/repos/{REPOSITORY}/commits?per_page=20")
         if commits:
-            commit = commits[0]
+            # Ignore this workflow's own commits so the tracker reports the
+            # latest non-bot development commit rather than its data refresh.
+            commit = next(
+                (
+                    item for item in commits
+                    if (item.get("author") or {}).get("login") != "github-actions[bot]"
+                    and (item.get("committer") or {}).get("login") != "github-actions[bot]"
+                ),
+                commits[0],
+            )
             commit_data = commit.get("commit", {})
             snapshot["latest_commit"] = {
                 "sha": commit.get("sha"),
@@ -84,12 +101,13 @@ def main() -> int:
                 snapshot["checks"]["workflow_runs"] = "VERIFIED"
             else:
                 snapshot["checks"]["workflow_runs"] = "NO_RUNS_FOUND"
-        except (HTTPError, URLError) as exc:
+        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
             snapshot["checks"]["workflow_runs"] = "UNKNOWN"
             snapshot["workflow_error"] = f"{type(exc).__name__}: {exc}"
 
         snapshot["observation_status"] = (
-            "OBSERVED" if snapshot["checks"].get("repository_metadata") == "VERIFIED"
+            "OBSERVED"
+            if snapshot["checks"].get("repository_metadata") == "VERIFIED"
             and snapshot["checks"].get("latest_commit") == "VERIFIED"
             else "PARTIAL"
         )
@@ -99,11 +117,15 @@ def main() -> int:
         print(json.dumps(snapshot, indent=2), file=sys.stderr)
         return 1
 
-    os.makedirs("tracking-data", exist_ok=True)
-    with open("tracking-data/latest-status.json", "w", encoding="utf-8") as handle:
-        json.dump(snapshot, handle, indent=2, ensure_ascii=False)
-        handle.write("\n")
+    data_path = ROOT / "tracking-data" / "latest-status.json"
+    data_path.parent.mkdir(parents=True, exist_ok=True)
+    data_path.write_text(
+        json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    render_svg()
     print(json.dumps(snapshot, indent=2, ensure_ascii=False))
+    print(f"SVG_RENDERED={ROOT / 'tracking' / 'live-tracker.svg'}")
     return 0
 
 
