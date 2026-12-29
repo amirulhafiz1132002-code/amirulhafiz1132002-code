@@ -378,7 +378,6 @@ A status must be updated when new evidence becomes available. Old checkpoints sh
 - [Tracking specification](docs/AMRHZ-LIVE-TRACKING.md)
 - [Tracking implementation](tracking/README.md)
 - [Latest machine-readable observation](tracking-data/latest-status.json)
-- [Interactive HTML prototype](tracking/ui/index.html) — available after the UI file is added to this branch.
 
 **Collection:** GitHub Actions is configured for 15-minute polling and manual dispatch. It records repository metadata, the latest non-bot commit, the latest Actions run, and an observation timestamp. The SVG is rendered from the same JSON snapshot.
 
