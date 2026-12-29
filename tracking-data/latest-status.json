@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": null,
+  "tracking_scope": "profile-repository-only",
+  "source": "not yet collected",
+  "repository": "amirulhafiz1132002-code/amirulhafiz1132002-code",
+  "observation_status": "NOT_YET_COLLECTED",
+  "checks": {
+    "repository_metadata": "UNKNOWN",
+    "latest_commit": "UNKNOWN",
+    "workflow_runs": "UNKNOWN"
+  },
+  "note": "This is an initialization placeholder, not live tracking evidence. The first collector run will replace it."
+}
