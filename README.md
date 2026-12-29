@@ -369,13 +369,19 @@ A status must be updated when new evidence becomes available. Old checkpoints sh
 
 ## ◈ 05 / LIVE DEVELOPMENT TRACKING
 
-**Tracking layer: PREPARED · AWAITING REVIEW AND DEFAULT-BRANCH ACTIVATION**
+<p align="center">
+  <img src="./tracking/live-tracker.svg" width="100%" alt="AMRHZ live repository development tracker" />
+</p>
 
-The profile repository now has a dedicated tracking layer for repository metadata, latest commit evidence and GitHub Actions observations.
+**Tracking scope:** this live collector observes only this profile repository. It does not monitor every AMRHZ/AP1 repository or measure application runtime health.
 
 - [Tracking specification](docs/AMRHZ-LIVE-TRACKING.md)
 - [Tracking implementation](tracking/README.md)
-- [Latest tracking data](tracking-data/latest-status.json)
+- [Latest machine-readable observation](tracking-data/latest-status.json)
+- [Interactive HTML prototype](tracking/ui/index.html) — available after the UI file is added to this branch.
 
-The scheduled collector is configured for 15-minute polling. It is not active while the workflow remains on a feature branch; scheduled collection requires review and merge into the default branch. API observations do not certify application health or project completion.
+**Collection:** GitHub Actions is configured for 15-minute polling and manual dispatch. It records repository metadata, the latest non-bot commit, the latest Actions run, and an observation timestamp. The SVG is rendered from the same JSON snapshot.
 
+**Activation boundary:** this workflow is still on `feat/amrhz-live-tracking-layer`. The repository default branch is `Amrhz`; scheduled collection and normal manual dispatch will not activate until the change is reviewed and merged into that default branch.
+
+**Data integrity:** `NOT YET COLLECTED`, `UNKNOWN` and `PARTIAL` are valid states. API observations do not certify application health, tests, deployment availability or project completion.
