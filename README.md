@@ -109,7 +109,7 @@ flowchart TB
 | Project | Role | Publicly documented maturity |
 |---|---|---|
 | [AP1](https://github.com/amirulhafiz1132002-code) | Primary product direction and ecosystem | **IN DEVELOPMENT** |
-| [AP1-ONE](https://github.com/amirulhafiz1132002-code/AP1-ONE) | Core foundation, scoped authorization and Termux CLI | **BASELINE ESTABLISHED** |
+| [AP1-ONE](https://github.com/amirulhafiz1132002-code/AP1-ONE) | Core foundation, scoped authorization and Termux CLI | **BASELINE ESTABLISHED · GATE 02 AUDIT IN PROGRESS** |
 | [AP1 Ecosystem](https://github.com/amirulhafiz1132002-code/ap1-ecosystem) | Application, API and orchestration codebase | **IMPLEMENTED COMPONENTS / RUNTIME PARTIAL** |
 | [AP1-WEB-Console](https://github.com/amirulhafiz1132002-code/AP1-WEB-Console) | Web operator and engineering workspace | **PARTIAL / RECONCILIATION REQUIRED** |
 | [AMRHZ-AI-13](https://github.com/amirulhafiz1132002-code/AMRHZ-AI-13) | AI model, local inference and runtime development | **PARTIAL / EXPERIMENTAL** |
@@ -123,18 +123,18 @@ Projects are developed in separate repositories. Their presence in this portfoli
 
 ## ◈ 04 / OVERALL DEVELOPMENT STATUS
 
-**Portfolio checkpoint: 4 December 2026**
+**Portfolio checkpoint: 30 December 2026**
 
 This is a manually maintained development snapshot based on repository records and reported test/inference evidence. It is not a live health monitor. Status is deliberately conservative where the latest state has not been independently re-audited.
 
 | Workstream | Current position | Boundary |
 |---|---|---|
 | AMRHZ ecosystem vision | **ESTABLISHED** | Direction and project roles documented |
-| AP1-ONE | **BASELINE ESTABLISHED** | Core source and CLI baseline; native Android app is not verified |
+| AP1-ONE | **BASELINE ESTABLISHED · AUDIT IN PROGRESS** | Core source and Termux CLI baseline; Gate 02 publication/archive validation remains under audit; native Android app is not verified |
 | AP1 Ecosystem | **PARTIAL** | Multiple code components documented; runtime and external integrations are not uniformly verified |
 | AP1-WEB-Console | **PARTIAL** | React/FastAPI/MongoDB project exists; current end-to-end production state requires reconciliation |
 | AMRHZ-AI-13 | **PARTIAL / EXPERIMENTAL** | Android GGUF CLI inference and Python adapter demonstrated; native C integration remains in development |
-| AP1-BUILD-HUB | **FOUNDATION** | Schemas and operating model; README states live collectors and automated integrations are not enabled |
+| AP1-BUILD-HUB | **FOUNDATION** | Schemas and operating model; live collectors and automated integrations are not established |\n| AMRHZ DRIVE | **PROPOSED · PRE-BUILD** | Planned local + external-cloud file management, project storage, versioning, backup and recovery; implementation not established |\n| AMRHZ TRACE | **PROPOSED · NOT IMPLEMENTED** | Planned evidence, collaboration ledger, integrity and state-reconciliation layer; implementation not established |\n| AMRHZ AUTO-SYNC / Git Manager | **PROPOSED · NOT IMPLEMENTED** | Planned Termux-to-storage sync and controlled Git repository interface; no automatic sync or Git Manager runtime is claimed |
 | AMRHZ Website | **REPOSITORY ACTIVE** | Website source exists; deployment health is not measured by this profile |
 | Architecture Core | **DOCUMENTATION** | Governance standards are proposed for review, not automatically enforced |
 | SYSBLOG | **DOCUMENTATION / RESEARCH** | Historical and evidence records; not an application runtime |
@@ -147,7 +147,7 @@ This is a manually maintained development snapshot based on repository records a
 - **AMRHZ-AI-13:** a local GGUF model has been executed through llama.cpp on Android ARM64. The Python CLI adapter passed its recorded test suite and real inference experiment.
 - **AMRHZ-AI-13 native runtime:** C shim and Python ctypes integration files have been staged in the repository; source correction, compilation and native inference verification remain pending.
 - **AP1-WEB-Console:** a React frontend and FastAPI backend with MongoDB and GitHub read-integration are documented in the repository. End-to-end production readiness is not claimed.
-- **AP1-BUILD-HUB:** build-event schema and evidence rules are documented; its README explicitly states that live telemetry collectors and automated integrations are not enabled in that baseline.
+- **AP1-BUILD-HUB:** build-event schema and evidence rules are documented; live telemetry collectors and automated integrations are not established.\n- **AMRHZ DRIVE / TRACE:** architecture exploration is underway. The selected direction is a hybrid of AMRHZ-controlled storage and external cloud providers. The pre-build audit result has not yet been reconciled; no workspace creation, cloud connection, backup engine or sync implementation is claimed.\n- **AMRHZ AUTO-SYNC / Git Manager:** proposed capabilities only. File watching, cloud transfer, Git status/diff/history integration and approval-controlled Git writes have not been implemented or verified.
 
 A milestone in one repository does not prove that the entire ecosystem is complete.
 
@@ -209,7 +209,7 @@ flowchart LR
     J --> B
 ```
 
-**Current portfolio focus:** preserve working baselines, reconcile existing repository state, complete AP1 recovery and architecture work, finish the AMRHZ-AI-13 native runtime experiment, and integrate components only through verified contracts.
+**Current portfolio focus:** preserve working baselines; reconcile AP1-ONE Gate 02 and existing repository state; continue the AMRHZ-AI-13 native runtime experiment; and complete AMRHZ DRIVE / TRACE pre-build assessment before implementation. Cross-project integration remains evidence-gated.
 
 A planned feature is not an implemented feature. A successful build is not proof of production readiness. Each milestone must have evidence.
 
@@ -226,7 +226,7 @@ Availability depends on the component, device, dependencies and access to its re
 | AP1 Ecosystem code | **Repository-level implementation**; individual runtime capabilities have their own states |
 | AP1-WEB-Console | **Development/reconciliation**; no general-user production guarantee |
 | AMRHZ Website | **Website entry point**; availability should be checked at the live site |
-| AP1ONE SPACE | **Not available for public installation** |
+| AP1ONE SPACE | **Not available for public installation** |\n| AMRHZ DRIVE / TRACE | **Not available as working products** | Architecture proposals only; no operational file service, backup, recovery, sync or Git Manager is claimed |
 
 ### Not yet offered as a complete public service
 
@@ -289,7 +289,7 @@ AI can assist with research, design, coding, testing and analysis. AI does not a
 | **AP1-WEB-Console** | [Open repository](https://github.com/amirulhafiz1132002-code/AP1-WEB-Console) | Engineering and operator workspace |
 | **AMRHZ Website** | [Open repository](https://github.com/amirulhafiz1132002-code/AMRHZ-Website) | Public website and ecosystem information |
 | **AP1-BUILD-HUB** | [Open repository](https://github.com/amirulhafiz1132002-code/AP1-BUILD-HUB) | Build coordination and telemetry foundation |
-| **Architecture Core** | [Open repository](https://github.com/amirulhafiz1132002-code/amrhz-architecture-core) | Architecture and governance references |
+| **Architecture Core** | [Open repository](https://github.com/amirulhafiz1132002-code/amrhz-architecture-core) | Architecture and governance references |\n| **AMRHZ DRIVE / TRACE** | *Design work documented in this profile; no dedicated public repository confirmed* | Proposed storage, backup, recovery, evidence and collaboration architecture |
 | **SYSBLOG** | [Open repository](https://github.com/amirulhafiz1132002-code/AMRHZAP1-REPOSITORY-SYSBLOG) | Historical development records and evidence |
 
 ### Documentation & references
