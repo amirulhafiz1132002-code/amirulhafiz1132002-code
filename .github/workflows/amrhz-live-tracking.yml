@@ -27,20 +27,20 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Collect GitHub observations
+      - name: Collect GitHub observations and render SVG
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python tracking/collectors/github_collector.py
 
-      - name: Publish changed tracking snapshot
+      - name: Publish changed tracking snapshot and SVG
         run: |
-          if git diff --quiet -- tracking-data/latest-status.json; then
-            echo "Tracking snapshot unchanged."
+          if git diff --quiet -- tracking-data/latest-status.json tracking/live-tracker.svg; then
+            echo "Tracking snapshot and SVG unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tracking-data/latest-status.json
+          git add tracking-data/latest-status.json tracking/live-tracker.svg
           git commit -m "chore(tracking): refresh profile repository snapshot"
           git push
