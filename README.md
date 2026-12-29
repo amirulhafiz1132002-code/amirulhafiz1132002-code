@@ -364,3 +364,18 @@ A status must be updated when new evidence becomes available. Old checkpoints sh
   Human × AI × Systems<br/>
   <sub>Build → Test → Verify → Improve → Evolve.</sub>
 </p>
+
+---
+
+## ◈ 05 / LIVE DEVELOPMENT TRACKING
+
+**Tracking layer: PREPARED · AWAITING REVIEW AND DEFAULT-BRANCH ACTIVATION**
+
+The profile repository now has a dedicated tracking layer for repository metadata, latest commit evidence and GitHub Actions observations.
+
+- [Tracking specification](docs/AMRHZ-LIVE-TRACKING.md)
+- [Tracking implementation](tracking/README.md)
+- [Latest tracking data](tracking-data/latest-status.json)
+
+The scheduled collector is configured for 15-minute polling. It is not active while the workflow remains on a feature branch; scheduled collection requires review and merge into the default branch. API observations do not certify application health or project completion.
+
