@@ -1,10 +1,6 @@
 name: AMRHZ Live Development Tracking
 
 on:
-  # Temporary feature-branch trigger for the approved collector test.
-  push:
-    branches:
-      - feat/amrhz-live-tracking-layer
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
