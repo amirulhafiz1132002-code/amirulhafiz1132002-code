@@ -1,0 +1,46 @@
+name: AMRHZ Live Development Tracking
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: amrhz-live-tracking
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Collect profile repository state
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Collect GitHub observations
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python tracking/collectors/github_collector.py
+
+      - name: Publish changed tracking snapshot
+        run: |
+          if git diff --quiet -- tracking-data/latest-status.json; then
+            echo "Tracking snapshot unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tracking-data/latest-status.json
+          git commit -m "chore(tracking): refresh profile repository snapshot"
+          git push
