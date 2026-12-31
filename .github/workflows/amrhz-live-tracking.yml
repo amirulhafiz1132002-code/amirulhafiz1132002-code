@@ -34,13 +34,79 @@ jobs:
         run: python tracking/collectors/github_collector.py
 
       - name: Publish changed tracking snapshot and SVG
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
+          set -euo pipefail
+
           if git diff --quiet -- tracking-data/latest-status.json tracking/live-tracker.svg; then
             echo "Tracking snapshot and SVG unchanged."
             exit 0
           fi
+
+          if [ -z "$BRANCH" ]; then
+            echo "ERROR: Branch name is empty."
+            exit 1
+          fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add tracking-data/latest-status.json tracking/live-tracker.svg
           git commit -m "chore(tracking): refresh profile repository snapshot"
-          git push
+
+          REMOTE_REF="refs/remotes/origin/$BRANCH"
+          MAX_ATTEMPTS=3
+
+          for ATTEMPT in $(seq 1 "$MAX_ATTEMPTS"); do
+            echo "Push attempt $ATTEMPT/$MAX_ATTEMPTS"
+
+            if ! git fetch origin "refs/heads/$BRANCH:$REMOTE_REF"; then
+              echo "ERROR: Fetch failed. Stopping."
+              exit 1
+            fi
+
+            if ! git rebase "$REMOTE_REF"; then
+              echo "ERROR: Rebase failed. Stopping without force push."
+              git rebase --abort || true
+              exit 1
+            fi
+
+            if PUSH_OUTPUT=$(git push origin "HEAD:refs/heads/$BRANCH" 2>&1); then
+              printf '%s\n' "$PUSH_OUTPUT"
+              echo "Push command succeeded."
+
+              if ! git fetch origin "refs/heads/$BRANCH:$REMOTE_REF"; then
+                echo "ERROR: Post-push verification fetch failed."
+                exit 1
+              fi
+
+              if git merge-base --is-ancestor HEAD "$REMOTE_REF"; then
+                echo "VERIFICATION SUCCESS: Published commit is in remote branch history."
+                echo "Local HEAD: $(git rev-parse HEAD)"
+                echo "Remote HEAD: $(git rev-parse "$REMOTE_REF")"
+                exit 0
+              else
+                echo "ERROR: Published commit could not be verified on remote."
+                exit 1
+              fi
+            else
+              PUSH_STATUS=$?
+              printf '%s\n' "$PUSH_OUTPUT"
+
+              if ! printf '%s\n' "$PUSH_OUTPUT" | grep -Eiq                 'fetch first|non-fast-forward|non fast forward|remote contains work that you do not have|tip of your current branch is behind'; then
+                echo "ERROR: Non-retryable push failure. Stopping."
+                exit "$PUSH_STATUS"
+              fi
+
+              if [ "$ATTEMPT" -eq "$MAX_ATTEMPTS" ]; then
+                echo "ERROR: Remote advanced; maximum push attempts reached."
+                exit 1
+              fi
+
+              echo "Remote branch advanced. Will fetch and rebase before retrying."
+            fi
+          done
+
+          echo "ERROR: Retry loop ended unexpectedly."
+          exit 1
